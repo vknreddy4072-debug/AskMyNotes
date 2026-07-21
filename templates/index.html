@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FastAPI Feedback Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#091c27,#e4fcfa);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    width:100%;
+    max-width:500px;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.logo{
+    width:70px;
+    height:70px;
+    margin:auto;
+    margin-bottom:20px;
+    border-radius:50%;
+    background:#0093E9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:25px;
+    color:gray;
+}
+
+.group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:13px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#0093E9;
+}
+
+textarea{
+    resize:none;
+}
+
+.rating{
+    display:flex;
+    justify-content:space-between;
+    margin-top:8px;
+}
+
+.rating input{
+    display:none;
+}
+
+.rating label{
+    flex:1;
+    margin:3px;
+    padding:10px;
+    background:#eee;
+    text-align:center;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.rating input:checked + label{
+    background:#0093E9;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#0093E9;
+    color:white;
+    border:none;
+    font-size:17px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0078c7;
+}
+
+footer{
+    margin-top:20px;
+    text-align:center;
+    font-size:13px;
+    color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">⚡</div>
+
+<h1>FastAPI Feedback</h1>
+
+<p class="subtitle">
+Share your experience with us
+</p>
+
+<!-- Form submits directly to FastAPI -->
+<form action="/submit-feedback" method="post">
+
+<div class="group">
+
+<label>Full Name</label>
+
+<input
+type="text"
+name="name"
+placeholder="Enter your name"
+required>
+
+</div>
+
+<div class="group">
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+placeholder="Enter your email"
+required>
+
+</div>
+
+<div class="group">
+
+<label>Department</label>
+
+<select name="department">
+
+<option value="Development">Development</option>
+
+<option value="Testing">Testing</option>
+
+<option value="Support">Support</option>
+
+<option value="Marketing">Marketing</option>
+
+<option value="Other">Other</option>
+
+</select>
+
+</div>
+
+<div class="group">
+
+<label>Rating</label>
+
+<div class="rating">
+
+<input type="radio" id="r1" name="rating" value="1">
+<label for="r1">1</label>
+
+<input type="radio" id="r2" name="rating" value="2">
+<label for="r2">2</label>
+
+<input type="radio" id="r3" name="rating" value="3">
+<label for="r3">3</label>
+
+<input type="radio" id="r4" name="rating" value="4">
+<label for="r4">4</label>
+
+<input type="radio" id="r5" name="rating" value="5" checked>
+<label for="r5">5</label>
+
+</div>
+
+</div>
+
+<div class="group">
+
+<label>Feedback</label>
+
+<textarea
+name="feedback"
+rows="5"
+placeholder="Write your feedback here..."
+required></textarea>
+
+</div>
+
+<button type="submit">
+Submit Feedback
+</button>
+
+</form>
+
+<footer>
+Powered by FastAPI 🚀
+</footer>
+
+</div>
+
+</body>
+</html>
